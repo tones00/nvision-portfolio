@@ -1,0 +1,12 @@
+{
+  "name": "nvision-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "media": "node scripts/build-media.mjs",
+    "dev": "npx --yes serve public"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

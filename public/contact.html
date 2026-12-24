@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0c0c0c" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <title>Contact — nvision</title>
+  <meta name="description" content="Book a photo or video shoot with Noah Soo-Hoo (nvision), Bay Area, CA." />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="nvision home">
+        <img src="/assets/img/logo.png" alt="" width="44" height="44" />
+        <span>nvision</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="/#work">Work</a>
+        <a href="/gallery.html">Gallery</a>
+        <a href="/contact.html" aria-current="page">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <span class="label">Contact</span>
+      <h1 class="display" style="margin-top:1.5rem">Book a shoot.</h1>
+      <p class="lead">Tell me what you have in mind and I’ll get back to you with availability and pricing.</p>
+    </div>
+
+    <div class="contact">
+      <aside class="contact-info">
+        <div><span class="label">Based in</span><p style="margin:0">Bay Area, California</p></div>
+        <!-- Optional public email:
+        <div><span class="label">Email</span><a href="mailto:you@example.com">you@example.com</a></div> -->
+        <div><span class="label">Instagram</span><a href="https://www.instagram.com/nvision.media/" target="_blank" rel="noopener">@nvision.media</a></div>
+        <div><span class="label">YouTube</span><a href="https://www.youtube.com/@n-vision" target="_blank" rel="noopener">@n-vision</a></div>
+        <div><span class="label">Services</span><p style="margin:0;color:var(--muted)">Portraits &amp; grad · Couples, proposals &amp; weddings · Automotive · Events · Products · Video</p></div>
+      </aside>
+
+      <!-- Netlify Forms: submissions appear in the Netlify dashboard under Forms;
+           turn on email notifications there (Site configuration → Notifications). -->
+      <form class="form" name="booking" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company">
+        <input type="hidden" name="form-name" value="booking" />
+        <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+
+        <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
+        <div class="field">
+          <label for="f-service">Service *</label>
+          <select id="f-service" name="service" required>
+            <option value="" disabled selected>Choose one</option>
+            <option>Portraits / Grad</option>
+            <option>Couples / Proposal / Wedding</option>
+            <option>Automotive</option>
+            <option>Event</option>
+            <option>Product</option>
+            <option>Video / Film</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-date">Preferred date</label><input id="f-date" name="date" type="date" /></div>
+        <div class="field"><label for="f-location">Location</label><input id="f-location" name="location" /></div>
+        <div class="field field--full">
+          <label for="f-budget">Budget</label>
+          <select id="f-budget" name="budget">
+            <option value="" selected>Not sure yet</option>
+            <option>Under $250</option>
+            <option>$250 – $500</option>
+            <option>$500 – $1,000</option>
+            <option>$1,000+</option>
+          </select>
+        </div>
+        <div class="field field--full"><label for="f-msg">Tell me about the shoot *</label><textarea id="f-msg" name="message" required></textarea></div>
+        <button class="btn" type="submit">Send request <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/"><img src="/assets/img/logo.png" alt="" width="48" height="48" /><span>nvision</span></a>
+        </div>
+        <div>
+          <h4 class="label">Site</h4>
+          <ul>
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/gallery.html">Gallery</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="label">Follow</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/nvision.media/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@n-vision" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base label">
+        <span>© <span data-year>2026</span> nvision</span>
+        <span>Photo &amp; Film</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

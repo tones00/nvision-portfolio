@@ -1,0 +1,5 @@
+node_modules/
+media-src/
+.DS_Store
+CLAUDE.md
+media/

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0c0c0c" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <title>nvision — Photo &amp; Film by Noah Soo-Hoo</title>
+  <meta name="description" content="nvision: photography and film by Noah Soo-Hoo, Bay Area, CA. Portraits, couples, automotive, events and products." />
+  <link rel="preload" as="image" href="/assets/video/hero.webp" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="nvision home">
+        <img src="/assets/img/logo.png" alt="" width="44" height="44" />
+        <span>nvision</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="/#work">Work</a>
+        <a href="/gallery.html">Gallery</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. HERO: contained video, not full-screen -->
+    <section class="hero wrap">
+      <div class="hero-top">
+        <h1 class="display reveal">Moments,<br />framed.</h1>
+        <div class="reveal">
+          <p class="lead">Photography and film by <strong>Noah Soo-Hoo</strong>. Bay Area, California.</p>
+          <div class="links">
+            <a class="link" href="/gallery.html">View gallery <span aria-hidden="true">→</span></a>
+            <a class="link" href="/contact.html">Book a shoot <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="frame frame--wide reveal">
+        <video data-autoplay muted loop playsinline preload="auto" poster="/assets/video/hero.webp">
+          <source src="/assets/video/hero.mp4" type="video/mp4" />
+        </video>
+        <button class="sound" data-sound aria-pressed="false">Sound off</button>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT: text beside a vertical video -->
+    <section class="section wrap" id="work">
+      <div class="split">
+        <div class="split-text reveal">
+          <span class="label">About</span>
+          <h2 class="h2">Behind the lens.</h2>
+          <p class="lead"><strong>Noah Soo-Hoo</strong> is a photographer and videographer from the Bay Area who has been shooting since high school.</p>
+          <p class="lead">Always eager to meet new people and learn new techniques, Noah brings that curiosity to every shoot, from grad portraits and proposals to car meets and events.</p>
+          <a class="link" href="https://www.youtube.com/@n-vision" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="split-media reveal">
+          <div class="frame frame--tall">
+            <video data-lazy muted loop playsinline preload="none" poster="/assets/video/about.webp">
+              <source src="/assets/video/about.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CAR FILM -->
+    <section class="section wrap">
+      <div class="split split--flip">
+        <div class="split-text reveal">
+          <span class="label">Automotive film</span>
+          <h2 class="h2">Built for motion.</h2>
+          <p class="lead">Rollers, details and short films for owners, builds and meets.</p>
+          <a class="link" href="/gallery.html#automotive">See automotive work <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="split-media reveal">
+          <div class="frame frame--tall">
+            <video data-lazy muted loop playsinline preload="none" poster="/assets/video/cars.webp">
+              <source src="/assets/video/cars.mp4" type="video/mp4" />
+            </video>
+            <button class="sound" data-sound aria-pressed="false">Sound off</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SHORT GALLERIES: data-show matches a key in assets/data/home.json (built by npm run media) -->
+    <section class="section wrap">
+      <div class="split">
+        <div class="split-text reveal">
+          <span class="label">01 — Portraits &amp; Grad</span>
+          <h2 class="h2">Portraits</h2>
+          <p class="lead">Graduation, headshots and personal portraits, shot on location.</p>
+          <a class="link" href="/gallery.html#portraits">More portraits <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="split-media reveal"><div class="slideshow" data-show="portraits" data-ratio="portrait"></div></div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="split split--flip">
+        <div class="split-text reveal">
+          <span class="label">02 — Couples, Proposals &amp; Weddings</span>
+          <h2 class="h2">Couples</h2>
+          <p class="lead">Proposals, engagements and wedding days.</p>
+          <a class="link" href="/contact.html">Plan your shoot <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="split-media reveal"><div class="slideshow" data-show="couples" data-ratio="portrait"></div></div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="split">
+        <div class="split-text reveal">
+          <span class="label">03 — Automotive</span>
+          <h2 class="h2">Cars</h2>
+          <p class="lead">Stills for builds, dealers and enthusiasts.</p>
+          <a class="link" href="/gallery.html#automotive">More automotive <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="split-media reveal"><div class="slideshow" data-show="cars" data-ratio="landscape"></div></div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="split split--flip">
+        <div class="split-text reveal">
+          <span class="label">04 — City</span>
+          <h2 class="h2">City</h2>
+          <p class="lead">Streets, skylines and golden hour around the Bay.</p>
+          <a class="link" href="/gallery.html#landscapes">More landscapes <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="split-media reveal"><div class="slideshow" data-show="city" data-ratio="portrait"></div></div>
+      </div>
+    </section>
+
+    <!-- 5. CTA -->
+    <section class="cta wrap">
+      <span class="label reveal">Available for bookings</span>
+      <h2 class="display reveal" style="margin-top:1.5rem">Let’s make something.</h2>
+      <a class="btn reveal" href="/contact.html">Request a shoot <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/"><img src="/assets/img/logo.png" alt="" width="48" height="48" /><span>nvision</span></a>
+        </div>
+        <div>
+          <h4 class="label">Site</h4>
+          <ul>
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/gallery.html">Gallery</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="label">Follow</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/nvision.media/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@n-vision" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base label">
+        <span>© <span data-year>2026</span> nvision</span>
+        <span>Photo &amp; Film</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

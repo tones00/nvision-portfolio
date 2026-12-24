@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0c0c0c" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <title>Gallery — nvision</title>
+  <meta name="description" content="Photo galleries by Noah Soo-Hoo: portraits, automotive, events, landscapes and products." />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="nvision home">
+        <img src="/assets/img/logo.png" alt="" width="44" height="44" />
+        <span>nvision</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="/#work">Work</a>
+        <a href="/gallery.html" aria-current="page">Gallery</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- Category overview (shown when there is no #category in the URL) -->
+    <section id="overview">
+      <div class="page-head">
+        <span class="label">Gallery</span>
+        <h1 class="display" style="margin-top:1.5rem">Selected work.</h1>
+        <p class="lead">Pick a collection to browse.</p>
+      </div>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <!-- Single collection (shown for gallery.html#slug) -->
+    <section id="album" hidden>
+      <div class="page-head">
+        <a class="link back" href="/gallery.html"><span aria-hidden="true">←</span> All collections</a>
+        <div class="album-head">
+          <div>
+            <h1 class="display" id="album-title"></h1>
+            <p class="label" id="album-count" style="margin-top:1rem"></p>
+          </div>
+          <nav class="tabs" id="tabs" aria-label="Collections"></nav>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+    <div style="height:var(--section)"></div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="lb-top">
+      <span class="label" id="lb-count"></span>
+      <button class="label" id="lb-close" style="color:var(--fg)">Close ✕</button>
+    </div>
+    <div class="lb-stage" id="lb-stage">
+      <img id="lb-img" alt="" />
+      <button class="lb-prev" id="lb-prev" aria-label="Previous photo">←</button>
+      <button class="lb-next" id="lb-next" aria-label="Next photo">→</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/"><img src="/assets/img/logo.png" alt="" width="48" height="48" /><span>nvision</span></a>
+        </div>
+        <div>
+          <h4 class="label">Site</h4>
+          <ul>
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/gallery.html">Gallery</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="label">Follow</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/nvision.media/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@n-vision" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base label">
+        <span>© <span data-year>2026</span> nvision</span>
+        <span>Photo &amp; Film</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/gallery.js" defer></script>
+</body>
+</html>

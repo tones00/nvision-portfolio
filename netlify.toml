@@ -1,0 +1,4 @@
+[build]
+  publish = "public"
+  # No build command: run `npm run media` locally, then deploy.
+  # Cache headers live in public/_headers so they also apply to drag-and-drop deploys.
