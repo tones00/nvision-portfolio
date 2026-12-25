@@ -31,7 +31,13 @@ const GALLERY = [
 
 // Home-page short galleries (max slides each). Non-zip folders/files live only here.
 const HOME = [
-  { slug: 'portraits', sources: ['dir:portraits:grad'], max: 12 },
+  // `last`: file names to always put at the end of the slideshow (kept even when `max` cuts).
+  {
+    slug: 'portraits',
+    sources: ['dir:portraits:grad'],
+    max: 13,
+    last: ['619754773_18055471382373968_6656986504348886254_n.jpg'], // steel wool
+  },
   { slug: 'couples', sources: ['dir:couples:proposal:wedding'], max: 12 },
   { slug: 'cars', sources: ['dir:cars'], max: 12 },
   { slug: 'city', sources: ['file:snapgram.io_5qx2c9txhwnu.jpg', 'file:snapgram.io_a2s7ousx2iqu.jpg'], max: 8 },
@@ -142,19 +148,55 @@ async function buildGallery() {
   fs.writeFileSync(path.join(OUT_DATA, 'gallery.json'), JSON.stringify({ categories }));
 }
 
+// Some exports (Instagram squares) have white bars baked in, added evenly on opposite
+// sides. A row/column counts as border only if it is near-pure white all the way across
+// (mean >= 250 and darkest pixel >= 235), and bars must exist on BOTH opposite sides and
+// be > 2% of the side. That leaves bright skies alone. A small inset drops the soft edge.
+async function trimWhiteBorder(f) {
+  const base = sharp(f).rotate();
+  const { data, info } = await base.clone().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H, channels: C } = info;
+  const lum = (x, y) => { const i = (y * W + x) * C; return (data[i] + data[i + 1] + data[i + 2]) / 3; };
+  const isWhite = (vals) => { let s = 0, mn = 255; for (const v of vals) { s += v; if (v < mn) mn = v; } return s / vals.length >= 250 && mn >= 235; };
+  const row = (y) => isWhite(Array.from({ length: W }, (_, x) => lum(x, y)));
+  const col = (x) => isWhite(Array.from({ length: H }, (_, y) => lum(x, y)));
+  let top = 0, bottom = H - 1, left = 0, right = W - 1;
+  while (top < bottom && row(top)) top++;
+  while (bottom > top && row(bottom)) bottom--;
+  while (left < right && col(left)) left++;
+  while (right > left && col(right)) right--;
+  const min = 0.02;
+  const vBars = top / H > min && (H - 1 - bottom) / H > min;
+  const hBars = left / W > min && (W - 1 - right) / W > min;
+  if (!vBars && !hBars) return base;
+  const inset = 3;
+  const box = {
+    left: (hBars ? left : 0) + inset,
+    top: (vBars ? top : 0) + inset,
+    width: (hBars ? right - left + 1 : W) - inset * 2,
+    height: (vBars ? bottom - top + 1 : H) - inset * 2,
+  };
+  console.log(`  trimmed white border: ${path.basename(f)} (${W}x${H} -> ${box.width}x${box.height})`);
+  return sharp(data, { raw: { width: W, height: H, channels: C } }).extract(box);
+}
+
 async function buildHome() {
   const shows = {};
   for (const show of HOME) {
-    const files = resolveSources(show.sources).slice(0, show.max);
+    const all = resolveSources(show.sources);
+    const isLast = (f) => (show.last || []).includes(path.basename(f));
+    const tail = all.filter(isLast);
+    const files = [...all.filter((f) => !isLast(f)).slice(0, show.max - tail.length), ...tail];
     const dir = path.join(OUT_IMG, 'home', show.slug);
     clean(dir);
     shows[show.slug] = await pool(files, 6, async (f, i) => {
-      const name = `${String(i + 1).padStart(2, '0')}-${tag(f)}.webp`;
-      const info = await sharp(f)
-        .rotate()
+      // Name from the finished output, so any processing change also changes the URL.
+      const { data, info } = await (await trimWhiteBorder(f))
         .resize({ width: HOME_EDGE, height: HOME_EDGE, fit: 'inside', withoutEnlargement: true })
         .webp({ quality: 80 })
-        .toFile(path.join(dir, name));
+        .toBuffer({ resolveWithObject: true });
+      const name = `${String(i + 1).padStart(2, '0')}-${createHash('sha1').update(data).digest('hex').slice(0, 8)}.webp`;
+      fs.writeFileSync(path.join(dir, name), data);
       return { src: rel(path.join(dir, name)), w: info.width, h: info.height };
     });
     console.log(`home/${show.slug}: ${shows[show.slug].length} slides`);
