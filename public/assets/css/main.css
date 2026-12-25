@@ -232,14 +232,22 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing:
 /* ---------- lightbox ---------- */
 .lightbox {
   position: fixed; inset: 0; z-index: 100;
-  background: rgba(8, 8, 8, .97);
+  background: #080808;
   display: grid; grid-template-rows: auto 1fr;
   opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility .3s;
 }
 .lightbox.is-open { opacity: 1; visibility: visible; }
 .lb-top { display: flex; justify-content: space-between; align-items: center; height: 4.5rem; padding: 0 var(--gutter); }
 .lb-stage { position: relative; display: grid; place-items: center; padding: 0 var(--gutter) var(--gutter); min-height: 0; }
-.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--radius-sm); user-select: none; }
+/* Height is capped against the viewport: a % max-height would be ignored here
+   because the stage's grid row has no definite height. 4.5rem = top bar. */
+.lb-stage img {
+  width: auto; height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 4.5rem - var(--gutter));
+  max-height: calc(100dvh - 4.5rem - var(--gutter));
+  object-fit: contain; border-radius: var(--radius-sm); user-select: none;
+}
 .lb-prev, .lb-next {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--line);
