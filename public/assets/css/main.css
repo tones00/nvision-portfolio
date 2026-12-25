@@ -136,7 +136,15 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing:
 .hero { padding-top: calc(4.5rem + clamp(3rem, 9vh, 6rem)); }
 .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; margin-bottom: clamp(2.5rem, 6vh, 4rem); }
 .hero-top .lead { margin-top: 0; }
-.hero .frame--wide { max-height: 72vh; width: 100%; }
+.hero .frame--wide { max-height: 64vh; width: 100%; }
+/* Scroll cue under the hero video, so the page doesn't look finished here. */
+.scroll-cue { display: inline-flex; align-items: center; gap: .9rem; margin-top: 1.5rem; }
+.scroll-cue i { position: relative; width: 1px; height: 2.75rem; background: var(--line); overflow: hidden; }
+.scroll-cue i::after { content: ''; position: absolute; inset: 0; background: var(--fg); transform: translateY(-100%); animation: cue 2.2s var(--ease) infinite; }
+.scroll-cue:hover .label { color: var(--fg); }
+@keyframes cue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
+/* Bring the About section closer so its heading peeks above the fold. */
+.hero + .section { padding-top: clamp(3rem, 7vw, 5.5rem); }
 @media (max-width: 760px) {
   .hero-top { grid-template-columns: minmax(0, 1fr); }
   .hero .frame--wide { aspect-ratio: 4 / 5; max-height: none; }
