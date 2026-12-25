@@ -68,6 +68,11 @@ function unzipOnce(zipName) {
   return dest;
 }
 
+// Short content hash, used in output file names so a changed photo gets a new URL
+// (browsers cache images for a day; see public/_headers).
+const hashOf = (f) => createHash('sha1').update(fs.readFileSync(f)).digest('hex');
+const tag = (f) => hashOf(f).slice(0, 8);
+
 function resolveSources(sources) {
   const files = sources.flatMap((s) => {
     const [kind, ...rest] = s.split(':');
@@ -80,7 +85,7 @@ function resolveSources(sources) {
   // Drop exact duplicates (e.g. "photo (1).jpg").
   const seen = new Set();
   return files.filter((f) => {
-    const h = createHash('sha1').update(fs.readFileSync(f)).digest('hex');
+    const h = hashOf(f);
     if (seen.has(h)) return false;
     seen.add(h);
     return true;
@@ -117,7 +122,7 @@ async function buildGallery() {
     clean(thumbDir);
     clean(fullDir);
     const photos = await pool(files, 6, async (f, i) => {
-      const name = `${String(i + 1).padStart(3, '0')}.webp`;
+      const name = `${String(i + 1).padStart(3, '0')}-${tag(f)}.webp`;
       const img = sharp(f).rotate();
       const full = await img
         .clone()
@@ -144,7 +149,7 @@ async function buildHome() {
     const dir = path.join(OUT_IMG, 'home', show.slug);
     clean(dir);
     shows[show.slug] = await pool(files, 6, async (f, i) => {
-      const name = `${String(i + 1).padStart(2, '0')}.webp`;
+      const name = `${String(i + 1).padStart(2, '0')}-${tag(f)}.webp`;
       const info = await sharp(f)
         .rotate()
         .resize({ width: HOME_EDGE, height: HOME_EDGE, fit: 'inside', withoutEnlargement: true })
